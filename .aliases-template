@@ -1,0 +1,11 @@
+#!/usr/bin/env zsh
+
+#### Set any aliases
+
+alias foo='echo hello'
+
+# Remember to unset ALL aliases in _unload_local_aliases() below!
+
+function _unload_local_aliases() {
+    unalias foo
+}

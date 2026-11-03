@@ -140,6 +140,33 @@ fi
 # https://github.com/pyenv/pyenv/issues/1446
 eval "$(pyenv init -)"
 
+# Loads the directory's .aliases file if one is present,
+# or the parent directory's .aliases-${current_directory_name} file if one is present,
+# and unloads all registered aliases when leaving the directory by calling _unload_local_aliases
+function chpwd_local_aliases() {
+    # Clean up old aliases if a cleanup function was registered
+    if functions _unload_local_aliases >/dev/null; then
+        _unload_local_aliases
+        unfunction _unload_local_aliases
+    fi
+
+    # Source the local alias file if it exists
+    parent_dir=$( dirname `pwd` )
+    current_dir=$( basename `pwd` )
+    parent_aliases="${parent_dir}/.aliases-${current_dir}"
+    if [[ -f .aliases ]]; then
+        echo "~/.zshrc is loading aliases from: `pwd`/.aliases"
+        source .aliases
+    elif [[ -f $parent_aliases ]]; then
+        echo "~/.zshrc is loading aliases from: $parent_aliases"
+        source $parent_aliases
+    fi
+}
+
+# Add your custom function to Zsh's built-in array hook
+autoload -U add-zsh-hook
+add-zsh-hook chpwd chpwd_local_aliases
+
 ##################################
 # DO NOT ADD ANYTHING AFTER THIS LINE
 ##################################
