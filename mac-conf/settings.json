@@ -74,7 +74,7 @@
   "workbench.iconTheme": "material-icon-theme",
   "workbench.startupEditor": "none",
   "workbench.secondarySideBar.defaultVisibility": "hidden",
-  "workbench.tree.indent": 12,
+  "workbench.tree.indent": 16,
   "files.associations": {
     "*.exs": "elixir"
   },
@@ -84,5 +84,9 @@
     "rgba(239,128,191,0.16)",
     "rgba(143,207,223,0.16)"
   ],
-  "RainbowBrackets.depreciation-notice": false
+  "RainbowBrackets.depreciation-notice": false,
+  "explorer.confirmDragAndDrop": false,
+  "[dockercompose]": {
+    "editor.formatOnSave": false
+  }
 }
