@@ -95,6 +95,7 @@
   "workbench.editor.closeOnFileDelete": true,
   "workbench.externalBrowser": "firefox",
   "workbench.iconTheme": "material-icon-theme",
+  "workbench.panel.defaultLocation": "right",
   "workbench.startupEditor": "none",
   "workbench.secondarySideBar.defaultVisibility": "hidden",
   "workbench.tree.indent": 16,
